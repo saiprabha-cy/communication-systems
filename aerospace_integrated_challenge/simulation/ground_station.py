@@ -32,6 +32,12 @@ def print_telemetry(data: TelemetryData) ->None:
     print(f"sequence:{data.sequence}")
 
 def frame_packet(payload:bytes) -> bytes:
+    length = len(payload)
+
+    if length > 255:
+        raise ValueError ("Payload is too large")
+    
+    return SYNC + bytes([length]) + payload
     
 # if __name__ == "__main__":
 #     telemetry = create_telemetry()
